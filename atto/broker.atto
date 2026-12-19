@@ -1,0 +1,32 @@
+// atto-broker: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace broker;
+
+// Positive: admission is bounded. A subscription is admitted only while
+// both slot and byte credit remain — bounded queues, not unbounded growth.
+pub fnc admits(int used_slots, int max_slots, int used_bytes, int max_bytes) -> bool {
+  return used_slots < max_slots && used_bytes < max_bytes;
+}
+
+// Negative: a full queue applies backpressure instead of growing.
+pub fnc backpressure(int used_slots, int max_slots) -> bool {
+  return used_slots >= max_slots;
+}
+
+// Positive: replay from a durable log starts at the committed offset and
+// never before the log head — restart re-delivers, it does not lose.
+pub fnc replay_valid(int committed, int log_head) -> bool {
+  return committed >= log_head;
+}
+
+// Positive: a restart replays admitted messages; the count is conserved
+// (at-least-once may duplicate, never drop below the admitted count).
+pub fnc replay_conserves(int admitted, int replayed) -> bool {
+  return replayed >= admitted;
+}
