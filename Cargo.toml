@@ -6,4 +6,3 @@ publish = false
 
 [dependencies]
 atto-wire = { git = "https://github.com/atto-cluster/atto-wire.git", rev = "aab6ab0dd1571da40d1ad1b95183947416786fa3" }
-
