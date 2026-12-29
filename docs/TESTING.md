@@ -33,12 +33,20 @@ positive and a negative case:
 Seeded tests use a deterministic LCG so a failure is replayable from the
 same seed.
 
-## Atto fixture — `atto/broker.atto`
+## Atto fixture — `atto/broker.atto` (executed)
 
-The same rules expressed in Atto. Marked NOT_EXECUTED: the Atto backend
-for this repo is not yet verified, so the fixture is a written contract,
-not a passing test, until a backend runs it. Outcomes will be recorded
-here with the exact revision.
+The same rules expressed in Atto. `atto/run.atto` drives every contract
+function in the fixture — one positive and one negative case per function —
+each scoring a bit (1, 2, 4, … 128); the exported `main` returns the sum of
+passing-case bits. `tests/atto.rs` compiles the fixture with the Atto
+compiler (`atto-compiler-browser`, dev-dependency pinned to
+`atto-lang/atto-source.rs` rev `a034f20bbf1821848e59a424dc2b8dbd0a371860`)
+via `compile_with_imports` rooted at `atto/`, instantiates the result in
+Wasmtime 29, and asserts the score.
+
+Outcome: **passed** — score 255 (all 8 cases: 1+2+4+8+16+32+64+128), on
+branch `cluster/fixture-exec`. Skipped cases never count as passing; this
+run executes every case.
 
 ## Qualification areas
 

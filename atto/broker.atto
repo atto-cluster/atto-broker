@@ -1,11 +1,12 @@
-// atto-broker: Atto contract fixture — NOT_EXECUTED.
+// atto-broker: Atto contract fixture — EXECUTED.
 //
 // The org language policy (README.md) names Rust and Atto as the only
 // implementation and testing languages. tests/model.rs carries the Rust
-// contract model; this file mirrors the same rules in Atto. The Atto
-// backend for this repo has not been verified yet, so every case here is
-// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
-// cases never count as passing.
+// contract model; this file mirrors the same rules in Atto. The fixture
+// is executed by tests/atto.rs (via the Atto compiler and Wasmtime),
+// driven by atto/run.atto: every case scored, main returns the sum of
+// passing-case bits. Outcomes and the exact revision are recorded in
+// docs/TESTING.md.
 use namespace broker;
 
 // Positive: admission is bounded. A subscription is admitted only while

@@ -6,3 +6,7 @@ publish = false
 
 [dependencies]
 atto-wire = { git = "https://github.com/atto-cluster/atto-wire.git", rev = "aab6ab0dd1571da40d1ad1b95183947416786fa3" }
+
+[dev-dependencies]
+atto-compiler-browser = { git = "https://github.com/atto-lang/atto-source.rs.git", rev = "a034f20bbf1821848e59a424dc2b8dbd0a371860" }
+wasmtime = "29"
