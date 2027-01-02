@@ -5,6 +5,8 @@ edition = "2021"
 publish = false
 
 [dependencies]
+wire-key = { package = "atto-wire", git = "https://github.com/atto-cluster/atto-wire.git", rev = "de5fb77dd5207945e8dc702d1dec3864d5d2d902" }
+atto-registry = { git = "https://github.com/atto-cluster/atto-registry.git", rev = "b544c065c07f5a13ac1d293e42d25612c44cbde7" }
 atto-wire = { git = "https://github.com/atto-cluster/atto-wire.git", rev = "aab6ab0dd1571da40d1ad1b95183947416786fa3" }
 
 [dev-dependencies]

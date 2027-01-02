@@ -41,3 +41,20 @@ Record exact revisions, topology, test commands and outcomes. Include negative c
 ## Mandatory deployment portability: OCI optional
 
 Native host processes on bare metal and VMs, OCI containers, and mixed native/container clusters are first-class deployment modes. Docker, Kubernetes and containerd are optional, never prerequisites. Use identical wire protocols, logical identities, discovery, supervision and consensus semantics. Explicitly configure endpoints, credentials, persistent storage and resource limits; fail closed if required isolation is unavailable. Qualify native-only, OCI-only and mixed multi-process deployments, including restart and recovery. Only Rust and Atto are approved for implementation and executable testing. These are acceptance requirements, not verified support.
+
+
+## Scoped active-active delivery
+
+The Rust `keyed` module supports two independently authenticated ATK1
+streams. Callers pin both brokers, configure socket timeouts, supply the
+trusted scope and group count, and serialize deliveries per identity.
+Relays may locate or deliver. A broker cannot install or freeze a record
+through this API. The upstream callback must verify the complete reply echo.
+
+The pair alternates initial attempts and discards a failed connection.
+On loss it can submit the identical operation once to the other broker
+before the original deadline. Only a matching committed receipt resolves
+an ambiguous delivery. On Uncertain, keep the sequence and payload
+unchanged. Reconnect failed slots with install after authenticating them.
+Deduplication belongs to the replicated receiver. These calls cover
+point-to-point messages. Durable pub/sub retains separate offset handling.
