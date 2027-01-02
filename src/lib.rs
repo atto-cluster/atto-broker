@@ -227,3 +227,5 @@ impl Lcg {
     /// Uniform-ish pick in `0..n`; `n == 0` yields 0.
     pub fn pick(&mut self, n: u64) -> u64 { self.next() % n.max(1) }
 }
+
+pub mod keyed;
